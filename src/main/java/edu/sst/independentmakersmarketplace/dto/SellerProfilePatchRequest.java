@@ -1,5 +1,6 @@
 package edu.sst.independentmakersmarketplace.dto;
 
+<<<<<<< HEAD
 import java.util.Set;
 
 public record SellerProfilePatchRequest(
@@ -8,3 +9,12 @@ public record SellerProfilePatchRequest(
         String description,
         Set<String> tags
 ) {}
+=======
+/**
+ * TODO: Implement SellerProfilePatchRequest as specified in Spring Boot Lab 02.
+ * This starter file is intentionally incomplete.
+ */
+public class SellerProfilePatchRequest {
+
+}
+>>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1

@@ -1,5 +1,6 @@
 package edu.sst.independentmakersmarketplace.entity;
 
+<<<<<<< HEAD
 import jakarta.persistence.*;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -52,4 +53,12 @@ public class SellerProfile {
 
     public Set<Product> getProducts() { return products; }
     public void setProducts(Set<Product> products) { this.products = products; }
+=======
+/**
+ * TODO: Implement SellerProfile as specified in Spring Boot Lab 02.
+ * This starter file is intentionally incomplete.
+ */
+public class SellerProfile {
+
+>>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
 }

@@ -1,5 +1,6 @@
 package edu.sst.independentmakersmarketplace.controller;
 
+<<<<<<< HEAD
 import edu.sst.independentmakersmarketplace.dto.*;
 import edu.sst.independentmakersmarketplace.service.SellerProfileService;
 import jakarta.validation.Valid;
@@ -53,4 +54,12 @@ public class SellerProfileController {
     public ResponseEntity<List<SellerProfileResponse>> searchByTag(@RequestParam String tag) {
         return ResponseEntity.ok(sellerProfileService.searchByTag(tag));
     }
+=======
+/**
+ * TODO: Implement SellerProfileController as specified in Spring Boot Lab 02.
+ * This starter file is intentionally incomplete.
+ */
+public class SellerProfileController {
+
+>>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
 }

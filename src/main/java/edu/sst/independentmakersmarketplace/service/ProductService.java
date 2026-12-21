@@ -1,5 +1,6 @@
 package edu.sst.independentmakersmarketplace.service;
 
+<<<<<<< HEAD
 import edu.sst.independentmakersmarketplace.dto.*;
 import edu.sst.independentmakersmarketplace.entity.Product;
 import edu.sst.independentmakersmarketplace.entity.SellerProfile;
@@ -126,4 +127,12 @@ public class ProductService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, field + " cannot be blank");
         }
     }
+=======
+/**
+ * TODO: Implement ProductService as specified in Spring Boot Lab 02.
+ * This starter file is intentionally incomplete.
+ */
+public class ProductService {
+
+>>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
 }

@@ -1,5 +1,6 @@
 package edu.sst.independentmakersmarketplace.controller;
 
+<<<<<<< HEAD
 import edu.sst.independentmakersmarketplace.dto.*;
 import edu.sst.independentmakersmarketplace.service.ProductService;
 import jakarta.validation.Valid;
@@ -57,4 +58,12 @@ public class ProductController {
     public ResponseEntity<List<ProductResponse>> findByOwnerId(@PathVariable Long ownerId) {
         return ResponseEntity.ok(productService.findByOwnerId(ownerId));
     }
+=======
+/**
+ * TODO: Implement ProductController as specified in Spring Boot Lab 02.
+ * This starter file is intentionally incomplete.
+ */
+public class ProductController {
+
+>>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
 }

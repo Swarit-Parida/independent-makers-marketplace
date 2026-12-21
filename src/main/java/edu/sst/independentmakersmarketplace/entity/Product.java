@@ -1,5 +1,6 @@
 package edu.sst.independentmakersmarketplace.entity;
 
+<<<<<<< HEAD
 import jakarta.persistence.*;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -47,4 +48,12 @@ public class Product {
 
     public SellerProfile getOwner() { return owner; }
     public void setOwner(SellerProfile owner) { this.owner = owner; }
+=======
+/**
+ * TODO: Implement Product as specified in Spring Boot Lab 02.
+ * This starter file is intentionally incomplete.
+ */
+public class Product {
+
+>>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
 }

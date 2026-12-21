@@ -31,9 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+<<<<<<< HEAD
 
 
 # Local secrets and environment files
 .env
 .env.*
 !.env.example
+=======
+>>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
