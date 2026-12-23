@@ -1,6 +1,6 @@
-# Independent Makers Marketplace — Spring Boot Lab 02
+# Independent Makers Marketplace — Spring Boot Lab 03
 
-A Spring Boot REST API for seller profiles and product listings. This project implements the Lab 02 assignment requirements.
+A Spring Boot REST API for managing seller profiles and product listings. This project extends the Lab 02 implementation with pagination, improved request validation, custom exceptions, and centralized exception handling.
 
 ## Tech Stack
 
@@ -27,7 +27,10 @@ src/main/java/edu/sst/independentmakersmarketplace/
 │   ├── ProductCreateRequest.java
 │   ├── ProductReplaceRequest.java
 │   ├── ProductPatchRequest.java
-│   └── ProductResponse.java
+│   ├── ProductResponse.java
+│   ├── ErrorResponse.java
+│   ├── ProductPageResponse.java
+│   └── SellerProfilePageResponse.java
 ├── entity/
 │   ├── SellerProfile.java
 │   └── Product.java
@@ -37,6 +40,12 @@ src/main/java/edu/sst/independentmakersmarketplace/
 ├── service/
 │   ├── SellerProfileService.java
 │   └── ProductService.java
+├── exception/
+│   ├── DuplicateSellerProfileEmailException.java
+│   ├── GlobalExceptionHandler.java
+│   ├── InvalidRequestException.java
+│   ├── ProductNotFoundException.java
+│   └── SellerProfileNotFoundException.java
 └── IndependentMakersMarketplaceApplication.java
 ```
 
@@ -79,26 +88,55 @@ The API runs at:
 
 ### Seller Profiles — `/api/profiles`
 
-| Method | Endpoint                            | Purpose                  |
-| ------ | ----------------------------------- | ------------------------ |
-| POST   | `/api/profiles`                     | Create seller profile    |
-| GET    | `/api/profiles`                     | List all profiles        |
-| GET    | `/api/profiles/{id}`                | Get profile by ID        |
-| PUT    | `/api/profiles/{id}`                | Replace profile          |
-| PATCH  | `/api/profiles/{id}`                | Partially update profile |
-| GET    | `/api/profiles/search?tag=ceramics` | Search profiles by tag   |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/profiles` | Create seller profile |
+| GET | `/api/profiles` | Retrieve seller profiles with pagination |
+| GET | `/api/profiles/{id}` | Get profile by ID |
+| PUT | `/api/profiles/{id}` | Replace profile |
+| PATCH | `/api/profiles/{id}` | Partially update profile |
+| GET | `/api/profiles/search?tag=ceramics` | Search profiles by tag |
 
 ### Product Listings — `/api/listings`
 
-| Method | Endpoint                             | Purpose                  |
-| ------ | ------------------------------------ | ------------------------ |
-| POST   | `/api/listings`                      | Create product listing   |
-| GET    | `/api/listings`                      | List all products        |
-| GET    | `/api/listings/{id}`                 | Get product by ID        |
-| PUT    | `/api/listings/{id}`                 | Replace product          |
-| PATCH  | `/api/listings/{id}`                 | Partially update product |
-| GET    | `/api/listings/search?tag=drinkware` | Search products by tag   |
-| GET    | `/api/listings/by-owner/{ownerId}`   | Find products by seller  |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/listings` | Create product listing |
+| GET | `/api/listings` | Retrieve products with pagination |
+| GET | `/api/listings/{id}` | Get product by ID |
+| PUT | `/api/listings/{id}` | Replace product |
+| PATCH | `/api/listings/{id}` | Partially update product |
+| GET | `/api/listings/search?tag=drinkware` | Search products by tag |
+| GET | `/api/listings/by-owner/{ownerId}` | Find products by seller |
+
+## Lab 03 Enhancements
+
+### 1. Pagination
+
+- Added pagination support for retrieving seller profiles and product listings.
+- Paginated responses use dedicated response DTOs.
+- Helps retrieve records in manageable pages instead of returning all records at once.
+
+### 2. Request Validation
+
+- Added request validation to ensure incoming data meets the defined constraints.
+- Invalid request data is handled through structured error responses.
+
+### 3. Custom Exceptions
+
+Dedicated exceptions are used for application-specific error scenarios, including:
+
+- Seller profile not found.
+- Product not found.
+- Duplicate seller profile email.
+- Invalid requests.
+
+### 4. Global Exception Handling
+
+- Centralized exception handling using `GlobalExceptionHandler`.
+- Provides consistent error response structures.
+- Handles validation errors and application-specific exceptions.
+- Uses an `ErrorResponse` DTO to return structured error information.
 
 ## Sample Requests
 
@@ -137,26 +175,32 @@ Replace `ownerId` with an existing seller ID.
 - Product listings must reference an existing seller.
 - PATCH updates only the fields supplied in the request.
 - Repository queries support tag-based searching and seller-based product lookup.
+- Pagination is supported through dedicated page response DTOs.
+- Custom exceptions and centralized exception handling provide consistent error responses.
 
 ## HTTP Status Codes
 
-| Status          | Meaning                                |
-| --------------- | -------------------------------------- |
-| 200 OK          | Successful GET, PUT or PATCH           |
-| 201 Created     | Successfully created resource          |
-| 400 Bad Request | Invalid request data                   |
-| 404 Not Found   | Requested resource or seller not found |
-| 409 Conflict    | Duplicate seller contact email         |
-
-Empty search results return an empty JSON array.
+| Status | Meaning |
+|---|---|
+| 200 OK | Successful GET, PUT or PATCH |
+| 201 Created | Successfully created resource |
+| 400 Bad Request | Invalid request data or validation failure |
+| 404 Not Found | Requested resource or seller not found |
+| 409 Conflict | Duplicate seller contact email |
 
 ## Postman Testing
 
-A Postman collection is included in:
+A Postman collection is included in the `postman/` directory.
 
-`postman/Independent-Makers-Marketplace-Lab-02.postman_collection.json`
+It contains requests for seller profile and product operations, including CRUD operations, searches, pagination and error-handling scenarios.
 
-It contains requests for seller profile and product CRUD operations, tag searches and owner-based product retrieval.
+## Running Tests
+
+Execute the test suite using Maven:
+
+```powershell
+.\mvnw.cmd test
+```
 
 ## Verification Checklist
 
@@ -167,10 +211,19 @@ It contains requests for seller profile and product CRUD operations, tag searche
 - [x] Repositories and custom queries implemented.
 - [x] Request and response DTOs implemented.
 - [x] Service and controller layers implemented.
-- [x] Postman requests executed successfully.
-- [x] Final repository and commit hash submitted.
+- [x] Pagination implemented.
+- [x] Request validation implemented.
+- [x] Custom exceptions implemented.
+- [x] Global exception handling implemented.
+- [x] Postman requests tested.
+- [x] Maven tests executed successfully.
 
-## GitHub Updates
+## GitHub Branches
+
+- `main` — Lab 02 submission.
+- `lab-03` — Lab 03 implementation.
+
+## Git Commands
 
 To push future changes:
 
