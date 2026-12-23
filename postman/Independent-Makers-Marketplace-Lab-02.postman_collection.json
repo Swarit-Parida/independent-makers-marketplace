@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Independent Makers Marketplace - Lab 02",
-    "description": "API requests for SellerProfile and Product modules. Set baseUrl to http://localhost:8080.",
+    "name": "Independent Makers Marketplace - Lab 03",
+    "description": "Lab 03 API requests: seller profiles, product listings, validation, and pagination. Set baseUrl to http://localhost:8080.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -180,6 +180,251 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/listings/by-owner/{{ownerId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lab 03 - Validation and Pagination",
+      "item": [
+        {
+          "name": "Paginated profiles - page 0 size 5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles?page=0&size=5"
+          }
+        },
+        {
+          "name": "Search profiles - paginated",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles/search?tag=ceramics&page=0&size=5"
+          }
+        },
+        {
+          "name": "Paginated listings - page 0 size 5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/listings?page=0&size=5"
+          }
+        },
+        {
+          "name": "Search listings - paginated",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/listings/search?tag=drinkware&page=0&size=5"
+          }
+        },
+        {
+          "name": "Listings by owner - paginated",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/listings/by-owner/{{ownerId}}?page=0&size=5"
+          }
+        },
+        {
+          "name": "Out-of-range page (empty content, correct totals)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles?page=999&size=10"
+          }
+        },
+        {
+          "name": "Invalid page (negative) - expect 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles?page=-1&size=10"
+          }
+        },
+        {
+          "name": "Invalid size (too large) - expect 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/listings?page=0&size=101"
+          }
+        },
+        {
+          "name": "Invalid ID (zero) - expect 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles/0"
+          }
+        },
+        {
+          "name": "Missing profile - expect 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles/999999"
+          }
+        },
+        {
+          "name": "Missing product - expect 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/listings/999999"
+          }
+        },
+        {
+          "name": "Invalid create profile - expect 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profiles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopName\": \" \",\n  \"email\": \"not-an-email\",\n  \"description\": \"tiny\",\n  \"tags\": [\"\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH empty object - valid no-op",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "PATCH tags empty array - clears tags",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tags\": []}"
+            }
+          }
+        },
+        {
+          "name": "PATCH explicit null - expect 400",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"shopName\": null}"
+            }
+          }
+        },
+        {
+          "name": "Malformed JSON - expect 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/listings",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"Broken\", "
+            }
+          }
+        },
+        {
+          "name": "Invalid PUT profile - expect 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profiles/{{profileId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopName\": \"X\",\n  \"email\": \"bad-email\",\n  \"description\": \"tiny\",\n  \"tags\": [\"\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Invalid PATCH product null owner - expect 400",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/listings/{{productId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerId\": null}"
+            }
+          }
+        },
+        {
+          "name": "Duplicate seller email - expect 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profiles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shopName\": \"Another Clay Shop\",\n  \"email\": \"clay@example.test\",\n  \"description\": \"A second handmade ceramic shop\",\n  \"tags\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Missing search tag - expect 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles/search"
+          }
+        },
+        {
+          "name": "Non-numeric profile ID - expect 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/profiles/not-a-number"
           }
         }
       ]

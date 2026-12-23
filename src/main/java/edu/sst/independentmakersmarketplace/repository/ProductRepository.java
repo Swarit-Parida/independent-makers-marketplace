@@ -1,25 +1,19 @@
 package edu.sst.independentmakersmarketplace.repository;
 
-<<<<<<< HEAD
 import edu.sst.independentmakersmarketplace.entity.Product;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    @Query("select distinct p from Product p join p.tags tag " +
-           "where lower(tag) = lower(:tag)")
-    List<Product> findDistinctByTag(@Param("tag") String tag);
+    @Query(
+        value = "select distinct p from Product p join p.tags tag where lower(tag) = lower(:tag)",
+        countQuery = "select count(distinct p.id) from Product p join p.tags tag where lower(tag) = lower(:tag)"
+    )
+    Page<Product> findDistinctByTag(@Param("tag") String tag, Pageable pageable);
 
-    List<Product> findByOwner_Id(Long ownerId);
-=======
-/**
- * TODO: Implement ProductRepository as specified in Spring Boot Lab 02.
- * This starter file is intentionally incomplete.
- */
-public class ProductRepository {
-
->>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
+    Page<Product> findByOwner_Id(Long ownerId, Pageable pageable);
 }

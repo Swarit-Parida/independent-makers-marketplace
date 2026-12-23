@@ -12,11 +12,7 @@
 	<artifactId>independentmakersmarketplace</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>IndependentMakersMarketplace</name>
-<<<<<<< HEAD
-	<description>Spring Boot Lab 02 - Independent Makers Marketplace REST API</description>
-=======
-	<description>Spring Boot Lab 02 - Independent Makers Marketplace</description>
->>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
+	<description>Spring Boot Lab 03 - Independent Makers Marketplace REST API</description>
 	<url/>
 	<licenses>
 		<license/>

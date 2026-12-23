@@ -1,6 +1,5 @@
 package edu.sst.independentmakersmarketplace.entity;
 
-<<<<<<< HEAD
 import jakarta.persistence.*;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -13,10 +12,10 @@ public class SellerProfile {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 120)
+    @Column(nullable = false, length = 100)
     private String shopName;
 
-    @Column(nullable = false, unique = true, length = 180)
+    @Column(nullable = false, unique = true, length = 254)
     private String email;
 
     @Column(nullable = false, length = 1000)
@@ -25,7 +24,7 @@ public class SellerProfile {
     @ElementCollection
     @CollectionTable(name = "seller_profile_tags",
             joinColumns = @JoinColumn(name = "seller_profile_id"))
-    @Column(name = "tag", nullable = false, length = 80)
+    @Column(name = "tag", nullable = false, length = 40)
     private Set<String> tags = new LinkedHashSet<>();
 
     @OneToMany(mappedBy = "owner")
@@ -53,12 +52,4 @@ public class SellerProfile {
 
     public Set<Product> getProducts() { return products; }
     public void setProducts(Set<Product> products) { this.products = products; }
-=======
-/**
- * TODO: Implement SellerProfile as specified in Spring Boot Lab 02.
- * This starter file is intentionally incomplete.
- */
-public class SellerProfile {
-
->>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
 }

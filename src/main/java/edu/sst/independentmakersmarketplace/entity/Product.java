@@ -1,6 +1,5 @@
 package edu.sst.independentmakersmarketplace.entity;
 
-<<<<<<< HEAD
 import jakarta.persistence.*;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -13,16 +12,16 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 160)
+    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false, length = 1500)
+    @Column(nullable = false, length = 1000)
     private String description;
 
     @ElementCollection
     @CollectionTable(name = "product_tags",
             joinColumns = @JoinColumn(name = "product_id"))
-    @Column(name = "tag", nullable = false, length = 80)
+    @Column(name = "tag", nullable = false, length = 40)
     private Set<String> tags = new LinkedHashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -48,12 +47,4 @@ public class Product {
 
     public SellerProfile getOwner() { return owner; }
     public void setOwner(SellerProfile owner) { this.owner = owner; }
-=======
-/**
- * TODO: Implement Product as specified in Spring Boot Lab 02.
- * This starter file is intentionally incomplete.
- */
-public class Product {
-
->>>>>>> 1923d8ae205f331d96a7c58b1b06bbe0dd9c66a1
 }
